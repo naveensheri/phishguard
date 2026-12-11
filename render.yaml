@@ -1,0 +1,14 @@
+# Render Blueprint: New + > Blueprint, point it at your GitHub repo.
+services:
+  - type: web
+    name: phishguard
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: STORE_RAW_MESSAGE_CONTENT
+        value: "false"
